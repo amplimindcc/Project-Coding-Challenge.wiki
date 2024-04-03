@@ -1,1 +1,1 @@
-**How To: Tickets erstellen**
+**Wiki for Coding Challenge**
