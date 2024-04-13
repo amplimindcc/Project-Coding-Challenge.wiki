@@ -26,11 +26,13 @@ curl -L \
   https://api.github.com/repos/OWNER/REPO/dispatches \
   -d '{"event_type":"on-demand-test","client_payload":{"unit":false,"integration":true}}'
 
+Dem Request muessen dabei der fuer "YOUR-TOKEN" PAT-Token der Organisation, fuer "OWNER" unseren Organisationsnamen und fuer "REPO" den Namen des Repositorys, also den usernmae, uebergeben werden. 
+
 ## Code Linting
 TODO: schreiben
 
 ## Ergebnis erhalten
-Um das Ergebnis des Linting-Workflows zu erhalten, gibt es verschiedene Moeglichkeiten. Zum Beispiel koennte man mit curl Requests die Logs des Workflow runs auswerten. Oder man koennte den Workflow so konfigurieren, dass er die Informationen in einem Arftifact speichert, welche ebenfalls mit curl Requests erhalten werden koennen. Github stellt jedoch auch extra einen Endpoint zur Verfuegung, mit welchem man einige Informationen zu den Workflow-runs erhalten kann, einschliesslich dem Status:
+Um das Ergebnis des Linting-Workflows zu erhalten, gibt es verschiedene Moeglichkeiten. Zum Beispiel koennte man mit curl Requests die Logs des Workflow runs auswerten. Oder man koennte den Workflow so konfigurieren, dass er die Informationen in einem Arftifact speichert, welche ebenfalls mit curl Requests erhalten werden koennen. Github stellt jedoch auch extra einen Endpoint zur Verfuegung, mit welchem man einige Informationen zu den Workflow-runs erhalten kann, einschliesslich dem Status (erfolgreich/nicht erfolgreich):
 
 curl -L \
   -H "Accept: application/vnd.github+json" \
@@ -38,7 +40,6 @@ curl -L \
   -H "X-GitHub-Api-Version: 2022-11-28" \
   https://api.github.com/repos/OWNER/REPO/actions/runs/RUN_ID
 
-Damit kann dann ueberprueft werden, ob der Workflow-run erfolgreich war.
-
+Dem Request muessen dabei wieder der PAT-TOKEN aber ausserdem die RUN_ID des Runs mitgegeben werden. Das stellt uns vor die Herausforderung, die richtige RUN_ID des Workflow Runs herauszufinden. Es gibt derzeit keine Moeglichkeit direkt beim Triggern es Workflow beispielsweise die automatisch generierte RUN_ID zu erhalten. Ein einfacher Workaround waere, einfach immer den Status des Letzten Workflow runs abzufragen. Dabei kann es theoretisch zu unangenehmen Edge-Cases kommen, die aber nur unwahrscheinlich auftreten.
  
  
